@@ -1,0 +1,91 @@
+{
+  "title": "Apple App Store Intelligence Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchKeywords": {
+      "title": "Search Keywords",
+      "type": "array",
+      "description": "Keywords to search on the Apple App Store (e.g., crm, ai notes, fitness tracker, invoicing).",
+      "editor": "stringList",
+      "default": ["crm", "ai notes", "fitness tracker"],
+      "prefill": ["crm", "ai notes", "fitness tracker"]
+    },
+    "appIdsOrUrls": {
+      "title": "Direct App Store URLs or App IDs (Optional)",
+      "type": "array",
+      "description": "Optional list of direct apps.apple.com URLs or numeric App IDs to extract.",
+      "editor": "stringList",
+      "default": []
+    },
+    "country": {
+      "title": "App Store Country",
+      "type": "string",
+      "description": "Select the target Apple App Store storefront country.",
+      "editor": "select",
+      "default": "us",
+      "enum": ["us", "gb", "ca", "au", "de", "fr", "jp", "kr", "sg", "nl", "se", "es", "it", "br", "mx"],
+      "enumTitles": [
+        "United States (us)",
+        "United Kingdom (gb)",
+        "Canada (ca)",
+        "Australia (au)",
+        "Germany (de)",
+        "France (fr)",
+        "Japan (jp)",
+        "South Korea (kr)",
+        "Singapore (sg)",
+        "Netherlands (nl)",
+        "Sweden (se)",
+        "Spain (es)",
+        "Italy (it)",
+        "Brazil (br)",
+        "Mexico (mx)"
+      ]
+    },
+    "platform": {
+      "title": "App Platform",
+      "type": "string",
+      "description": "Choose between iOS (iPhone and iPad) apps or macOS desktop apps.",
+      "editor": "select",
+      "default": "software",
+      "enum": ["software", "macSoftware"],
+      "enumTitles": ["iOS Apps (iPhone and iPad)", "macOS Apps"]
+    },
+    "pricingFilter": {
+      "title": "Pricing Filter",
+      "type": "string",
+      "description": "Filter apps by free or paid download price.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "free", "paid"],
+      "enumTitles": ["All Apps", "Free Only", "Paid Only"]
+    },
+    "minRating": {
+      "title": "Minimum Average Rating (0 to 5)",
+      "type": "number",
+      "description": "Filter out apps with an average rating below this score (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minRatingCount": {
+      "title": "Minimum Rating Count",
+      "type": "integer",
+      "description": "Filter out apps with fewer user ratings than this number (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxItems": {
+      "title": "Maximum Apps to Extract",
+      "type": "integer",
+      "description": "Maximum number of unique app records to output.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

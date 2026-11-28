@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "title": "Apple App Store Apps",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "name",
+          "developer",
+          "primaryGenre",
+          "formattedPrice",
+          "rating",
+          "ratingCount",
+          "version",
+          "currentVersionReleaseDate",
+          "developerWebsite",
+          "appStoreUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
